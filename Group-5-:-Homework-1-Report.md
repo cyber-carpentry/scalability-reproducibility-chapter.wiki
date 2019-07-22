@@ -114,3 +114,7 @@ Since the emphasis was on reproducibility, attempts were made to run all the wor
 
 * This workflow engine directly takes the docker image as an argument for running the workflow. Java 8 is required by nextflow. Then, nextflow was installed using following commands:
 `curl -s https://get.nextflow.io | bash`
+The nextflow executable is downloaded into the working directory
+
+* Subsequently, the workflow was executed using the nextflow engine with the docker container as an argument:
+`./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability`
