@@ -24,13 +24,15 @@ For CWL:
 
 If you try to stop the Snakemake workflow using Ctrl + C, Snakemake will continue to run on the container while returning you to outside the container.  In order to start another Snakemake workflow, you must first run
  
-    docker system prune
-
-and select
-    
-    y
+    cd ~
+    cd scalability-reproducibility-chapter
+    sudo rm -rf scalability-reproducibility-chapter
 
 to stop your previous Snakemake workflow from running.
+
+Then re-run
+
+    docker run -t -v ${HOME}/scalability-reproducibility-chapter:/analysis evolutionarygenomics/scalability_snakemake snakemake -j 2 --timestamp -s /analysis/Snakemake/Snakefile -d /analysis/scalability-reproducibility-chapter
 
 ## 2. Compare syntaxes.
 
