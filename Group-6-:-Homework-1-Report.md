@@ -22,6 +22,8 @@ I installed snakemake from conda.
 * Now after this homework I am a little comfortable building images, containers, data attachment to the containers, running workflows. 
 **Surprising** thing was the time taken for processing such a huge data using workflow managers.
 
+**2)** Snakemake and nextflow were easier than the CWL and GWL. I could not figure out GWL. 
+
 **3)**
 
 * Amazon AWS: cost to store 100 GB in S3(standard) = $2.30 per month
