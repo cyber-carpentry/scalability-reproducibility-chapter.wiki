@@ -33,4 +33,34 @@ I installed snakemake from conda.
 
 ***
 
+# Yafang Guo
+##  CWL (run outside a container)
+* install cwl-runner
+
+     `virtualenv -p python2 venv   # Create a virtual environment, can use python3 as well`
+     `source venv/bin/activate     # Activate environment before installing cwltool`
+     `pip install cwlref-runner`
+
+* run 
+     `CWL/workflow.cwl --clusters data`
+### errors encountered
+1) "Docker is not available for this tool, try --no-container to disable Docker" 
+   solution: revise the .cwl file where DockerRequirement: DockerPull by adding the correct tag
+2) "cwl-runner command not found"
+   solution: set up a virtual environment (listed earlier)
+
+## Nextflow (the easiest one, took 2 hours and 40 minutes)
+* install Nextflow
+    `curl -s https://get.nextflow.io | bash`
+* run Nextflow
+    `./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability`
+
+## Snakemake (run inside a container)
+* install conda and snakemake
+     `conda install -c bioconda snakemake `
+* run 
+     `cd Snakemake`
+     `snakemake`
+
+
 
