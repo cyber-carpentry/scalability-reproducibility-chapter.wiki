@@ -130,29 +130,36 @@ Reopen a new terminal, you can use the new conda command to install software pac
 ### Q2 - Answer.
    Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
-#### CWL (second longest code; some documentation; reminded me of python)
+#### CWL (shortest code, higher risks of getting issues with each .cwl file, relatively long time waiting)
 Script – three steps: 
--	“extract_clusters”: input is directory of clusters, three output files are proteins, nucleotides, names; this step sorts the input clusters one by one, based on the basenames (is this a more simplified process than the other two?)
--	“per_cluster_workflow.cwl”: uses output from “extract_clusters” to create the results file and a scatter plot (?) of the results
+- “extract_clusters”: input is directory of clusters, three output files are proteins, nucleotides, names; this step sorts the input clusters one by one, based on the basenames (is this a more simplified process than the other two?)
+- “per_cluster_workflow.cwl”: uses output from “extract_clusters” to create the results file and a scatter plot (?) of the results
 
-#### GWL (longest code)
+#### GWL (longest code, most complex and easy to get issues)
 -	Requires modules from guix, includes deployment; requires a lot more lines of code
 -	Then defines three processes, similar to snakemake
 -	Code is built in to create separate processes for the different clusters, only requires one line to run (in theory)
 
-#### Snakemake (shortest code)
+#### Snakemake (third shortest code, easy to get working, fastest running)
 Defines 3 rules:
--	Clustal: sorts inputs into two groups – “guidetree” and “align”; whatever doesn’t go into “guidetree” goes into “align” (?)
--	Pal2nal: takes results of “align” and runs it through paml (?)
--	Codem1: takes results of previous step, runs it through codem1 and outputs the results as a text file
+- Clustal: sorts inputs into two groups – “guidetree” and “align”; whatever doesn’t go into “guidetree” goes into “align” (?)
+- Pal2nal: takes results of “align” and runs it through paml (?)
+- Codem1: takes results of previous step, runs it through codem1 and outputs the results as a text file
+- Job counts:
+      count	jobs
+	1	all
+	72	clustal
+	72	codeml
+	72	pal2nal
+  total	217
+- Duration: within 10 minutes (fastest one)
 
-
-#### Nextflow (easiest one to get working, second shortest code)
+#### Nextflow (easiest one to get working, second shortest code, relatively long waiting time)
 Defines 3 processes, also similar to Snakemake and GWL
-Duration    : 3h 52m 53s
-CPU hours   : 10.2
-Succeeded   : 216
-Easy to present the workflow graph
+- Duration : 3h 52m 53s
+- CPU hours: 10.2
+- Succeeded: 216
+Can nicely present the workflow graph.
 
 ### Q3 - Answer.
    Use the Amazon EC2 calculation sheet, and calculate how much it would cost to store 100 GB in S3, and execute a calculation on 100 “large” nodes, each reading 20 GB of data. Do the same for another cloud provider.
