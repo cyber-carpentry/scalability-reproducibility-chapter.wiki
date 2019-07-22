@@ -5,13 +5,13 @@
 
 Conda/Snakemake: Run by Amy (didn't finish running)
     Extra instructions not in chapter:\
-    1. Enter container install snakemake and git\
+    1. Enter container install snakemake and git
 
 Conda/CWL: Run by Jiannan
     In CWL, follow the instruction but change three places in the original files.\
     1. CWL/workflow.cwl --biocontainers/clustal-omega:v1.2.1_cv5\
     2. CWL/pal2nal.cwl --imageID--dockerPull, add the image name and tag\
-    3. CWL/codeml.cwl --update the image tag\
+    3. CWL/codeml.cwl --update the image tag
 
 
 ## Question 2
