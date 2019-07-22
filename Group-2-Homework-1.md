@@ -79,13 +79,13 @@
 requires loading lots of modules; setting definitions
 
 ***_Nextflow_***
-relatively simple, short series of inputs as file names
+relatively simple, short series of inputs as file names, workflow is designed as a set of rules.
 
 ***_Snakemake_***
-the most similar to Nextflow in that they each have processes that you provide inputs in a straightforward manner
+the most similar to Nextflow in that they each have processes that you provide inputs in a straightforward manner. Workflow is designed as a set of rules.
 
 ***_CWL_*** 
-organization is fundamentally different; relies on a directory of files to define inputs as well as input files
+organization is fundamentally different; relies on a directory of files to define inputs as well as input files. Workflow is designed as a set of steps.
 
 
 3. Use the Amazon EC2 calculation sheet, and calculate how much it would cost to store 100 GB in S3, and execute a calculation on 100 “large” nodes, each reading 20 GB of data. Do the same for another cloud provider.
