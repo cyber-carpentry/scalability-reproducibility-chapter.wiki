@@ -1,9 +1,7 @@
 First Weekend Homework
 
 Deliverables:
-1. Using one of the packaging or container systems described (e.g., Conda, Guix, or Docker), prepare a working environment to run the examples. Now try to run the workflows using the tools presented and appreciate the different approaches to execute the same example.
-
-Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We deployed the image in one of the instances that we created in-session this week.  We then cloned the repository provided by the authors and built our working environment using the Debian Dockerfile.  The was a relatively smooth process, but we realized that the command needed a destination "docker build -t scalability_debian -f Docker/Dockerfile.debian ." (last "." added from provided code).
+1. Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We deployed the image in one of the instances that we created in-session this week.  We then cloned the repository provided by the authors and built our working environment using the Debian Dockerfile.  The was a relatively smooth process, but we realized that the command needed a destination "docker build -t scalability_debian -f Docker/Dockerfile.debian ." (last "." added from provided code).
 
 Our attempts to run the four example overflows encountered many errors.  We've detailed here the steps taken to resolve these issues.
 
@@ -84,8 +82,6 @@ Google: 100 instances of C2-standard-8 (vCPUs:8, RAM:32GB) + 100 GB storage
 25% usage: 7,618.57
 10% usage: 3,047.43
 5% usage: 1,523.71
-
-Maybe someone can try: https://azure.microsoft.com/en-us/pricing/calculator/#virtual-machinesa5ab7759-3688-4217-9b63-e14c0c66c241
 
 Conclusions:
 
