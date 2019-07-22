@@ -11,7 +11,9 @@ A. CWL
 1. Prepare CWL implementationpip install cwlref-runner
 `$ pip install cwltool`
 2. Run the example from the repository tree
-`$ CWL/workflow.cwl --clusters data`
+
+`$ CWL/workflow.cwl --clusters data` &nbsp;
+
   `- Got syntax error`
 
 B. GWL
