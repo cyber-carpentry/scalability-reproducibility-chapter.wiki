@@ -108,3 +108,10 @@ Since the emphasis was on reproducibility, attempts were made to run all the wor
 `docker run -v Snakemake/:/Snakemake -v data/:/data -w /Snakemake evolutionarygenomics/scalability_snakemake snakemake -j 10`
 
 * The `-v` flag mounts the data directory and the Snakemake directory containing the snakefile inside the docker at `/`. The `-w` flag sets the working directory as `Snakemake` directory since we need to `cd` in to the directory to run the snakefile as instructed in the paper. The `-j` flag runs the workflow on multiple (10) cores.
+
+## Nextflow
+* The docker image was pull from https://hub.docker.com/r/evolutionarygenomics/scalability
+
+* This workflow engine directly takes the docker image as an argument for running the workflow. Java 8 is required by nextflow. Then, nextflow was installed using following commands:
+
+`curl -s https://get.nextflow.io | bash`
