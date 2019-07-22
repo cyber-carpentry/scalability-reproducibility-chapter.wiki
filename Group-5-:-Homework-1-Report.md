@@ -53,14 +53,18 @@ I installed snakemake from conda.
 
 ## (2) Nextflow (the easiest one, took 2 hours and 40 minutes)
 * install Nextflow
-    `curl -s https://get.nextflow.io | bash`
+    
+      `curl -s https://get.nextflow.io | bash`
 * run Nextflow
-    `./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability`
+    
+      `./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability`
 
 ## (3) Snakemake (run inside a container)
 * install conda and snakemake
-     `conda install -c bioconda snakemake `
+     
+      `conda install -c bioconda snakemake `
 * run 
+     
      `cd Snakemake`
      `snakemake`
 
