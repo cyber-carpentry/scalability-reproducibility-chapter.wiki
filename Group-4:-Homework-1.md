@@ -32,7 +32,7 @@ Storage of 100GB on Amazon S3 Standard = $2.30/month
 
 Storage of 100GB on Google Cloud Storage = $2.60/month
 
-Difficulties
+## 4. Difficulties
 
 * The first problem was at the moment to pull the images for Snakemaker. It was because DockerHub has as latest version this image evolutionarygenomics/scalability, instead evolutionarygenomics/scalability_snakemake.
 
