@@ -1,7 +1,7 @@
 1. Working environments to run example workflows
 
    _Snakemake_
-   ```shell
+   ```sh
    git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
    docker pull evolutionarygenomics/scalability_snakemake
    docker run -v ${HOME}/scalability-reproducibility-chapter/:/repo -it evolutionarygenomics/scalability_snakemake sh
@@ -12,6 +12,38 @@
 
    _CWL_
 
+   ```sh
+   git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
+   cd Docker
+   nano Dockerfile.cwl
+   ```
+   
+   edit the Dockerfile so it says the following
+
+   ```sh
+   FROM conda/miniconda3
+   RUN conda config --add channels conda-forge
+   RUN conda install -y perl=5.22.0
+   RUN conda install -y -c bioconda paml=4.9 clustalo=1.2.4 wget=1.19.1
+   ADD pal2nal.pl /usr/local/bin/pal2nal.pl
+   RUN chmod +x /usr/local/bin/pal2nal.pl
+ 
+   # install the CWL reference engine
+   RUN apt-get -y update
+   RUN apt-get -y install cwltool
+   RUN apt-get -y install curl
+   RUN curl -sL http://deb.nodesource.com/setup_10.x|bash -
+   RUN apt-get -y install nodejs
+   ```
+   
+   then save the file and go back to the command line
+
+   ```sh
+   docker build -f Dockerfile.clw -t ${DOCKERHUB_USERNAME}/cwl .
+   docker run -v ${HOME}/scalability-reproducibility-chapter/:/repo -it ${DOCKERHUB_USERNAME}/cwl sh
+   cd repo
+   CWL/workflow.cwl --clusters data
+   ```
 
 2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
