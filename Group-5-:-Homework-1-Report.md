@@ -31,4 +31,6 @@ I installed snakemake from conda.
   Storage plan (Cool): $1.00 per month
 * Google cloud platform: cost to store 100 GB in Multi regional storage = $2.60 per month
 
+***
+
 
