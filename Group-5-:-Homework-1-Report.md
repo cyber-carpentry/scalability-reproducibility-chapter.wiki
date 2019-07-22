@@ -101,3 +101,10 @@ Since the emphasis was on reproducibility, attempts were made to run all the wor
 `docker run -v CWL/:/CWL -v data/:/data cwl CWL/workflow.cwl --clusters data`
 
 
+## Snakemake
+* The docker image for the snakemake workflow was pulled from from https://hub.docker.com/r/evolutionarygenomics/scalability_snakemake
+
+* Subsequently, the workflow was executed through the docker using the following command:
+`docker run -v Snakemake/:/Snakemake -v data/:/data -w /Snakemake evolutionarygenomics/scalability_snakemake snakemake -j 10`
+
+* The `-v` flag mounts the data directory and the Snakemake directory containing the snakefile inside the docker at `/`. The `-w` flag sets the working directory as `Snakemake` directory since we need to `cd` in to the directory to run the snakefile as instructed in the paper. The `-j` flag runs the workflow on multiple (10) cores.
