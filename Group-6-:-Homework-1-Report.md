@@ -59,21 +59,13 @@ RUN chmod +x /usr/local/bin/pal2nal.pl
 install nextflow reference engine
 RUN conda install -c bioconda nextflow=19.04.1
 
-## **Things learned during this exercise:**
-
-1. This short project helped in understanding the concept of scalability from single to the multistaged running of files. Running many files in a simple and reproducible manner using Docker/Singularity/program management. 
-  
+## **General things for programming**
+1. Specify the Version explicitly in each docker-file for all packages.
 2. Package Versions needs to be checked and an update should be done.
-3. Specify the Version explicitly in each docker-file for all packages.
-4. 
-**1) ** I deployed the CWL, Snakemake and Nextflow images on the instance "CyberCarpentry_2019". I cloned the github repository provided in the book chapter and created Docker file for 3 of the workflows. git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git
-•	A) I encountered the error "gcc directory not found". I tried updating python version but did not work. Finally I pulled the CWL image from nvk747/cwl_docker2 and created the container. I then transferred the data and CWL files from my home directory to the container. I ran the workflow using the command
-•	B) SnakeMake: I installed snakemake from conda.
-•	C) NextFlow: nextflow run /nf/work.nf --ctl_file /data1/paml0-3.ctl
-•	D) GWL:
-•	Reprudicibility requires keen attention to the errors in code or files.
-•	At this level more instructions would be helpful at least for me. I get confuse with the order of steps.
-•	Now after this homework I am a little comfortable building images, containers, data attachment to the containers, running workflows. 3)
-•	Amazon AWS: cost to store 100 GB in S3(standard) = $2.30 per month
-•	Microsoft Azure: cost to store 100 GB in (Archive) = $0.10 per month Storage plan (Cool): $1.00 per month
-•	Google cloud platform: cost to store 100 GB in Multi regional storage = $2.60 per month
+3. Adding comments to one`s code would make it easier to read. 
+
+## **General lessons learned during this exercise:**  
+1. This short project helped in understanding the concept of scalability from single to the multistaged running of files. Running many files in a simple and reproducible manner using Docker/Singularity/next-flow based program management.
+2. Each workflow should be executed with different sets of data for accuracy and consistency.
+3. Program management requires an understanding of various workflows packages for better utilization of computing power and other resources. 
+4. Each tool requires its own dependencies and syntaxes, I find Snakemake and Nextflow ran much faster and they have a different syntax of writing by the way of rule specifications or process step specification.   
