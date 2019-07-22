@@ -185,7 +185,8 @@ Google: 100 instances of C2-standard-8 (vCPUs:8, RAM:32GB) + 100 GB storage
 5% usage: 1,523.71
 
 Microsoft Azure: 100 instances (20GB) + 100 GB storage
-45.76
+233,286$/year
+
 ## Conclusions:
 
 ### 1) What We Learned
