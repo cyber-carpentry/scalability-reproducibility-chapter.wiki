@@ -2,16 +2,31 @@
 
 **1)**
 
+
 I deployed the CWL, Snakemake and Nextflow images on the instance "CyberCarpentry_2019". I cloned the github repository provided in the book chapter and created Docker file for 3 of the workflows. 
 `git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git`
+ 
 
 (A) CWL
-I encountered the error "gcc directory not found". I tried updating python version but did not work. Finally I pulled the CWL image from nvk747/cwl_docker2 and created the container. I then transferred the data and CWL files from my home directory to the container. I ran the workflow using the command  
+I encountered the error "gcc directory not found". I tried updating python version but did not work. Finally I pulled the CWL image from nvk747/cwl_docker2 and created the container. I then transferred the data and CWL files from my home directory to the container using `docker run -it -v /home/sgo012/hw1/data:/data /home/sgo012/hw1/cwl:/cwl sgo012/cwl`. I ran the workflow using the command `cwl-runner workflow_simple.cwl workflow_simple-job.yaml`
 
 (B) SnakeMake:
-I installed snakemake from conda. 
+I installed snakemake from lower version of conda. Changes made in Dockerfile as follows:
 
-(C) NextFlow:
+`FROM conda/miniconda3`
+`RUN conda config --add channels conda-forge`
+`RUN conda install -y perl=5.22.0`
+`RUN conda install -y -c bioconda paml=4.9 clustalo=1.2.4 wget=1.19.1`
+`ADD pal2nal.pl /usr/local/bin/pal2nal.pl`
+`RUN chmod +x /usr/local/bin/pal2nal.pl`
+`# For Snakemake`
+`RUN conda install -y -c bioconda snakemake=3.11.2`
+`ADD Snakefile Snakefile`
+
+Ran the snakemake using following command: 
+`snakemake --cores 4` 
+
+(C) NextFlow: Ran the nextflow using the following command
 `nextflow run /nf/work.nf --ctl_file /data1/paml0-3.ctl`
 
 (D) GWL:
@@ -30,6 +45,7 @@ I installed snakemake from conda.
 * Microsoft Azure: cost to store 100 GB in (Archive) = $0.10 per month
   Storage plan (Cool): $1.00 per month
 * Google cloud platform: cost to store 100 GB in Multi regional storage = $2.60 per month
+
 
 ***
 
