@@ -1,7 +1,8 @@
 ## Report by Vijay Nagampalli
 The purpose of this exercise to learn to create docker containers and implementing reproducibility in our work. This work was done as a part of cyber-carpentry 2019 workshop. This project executes the same analysis using a number of workflow systems and how these follow different approaches to tackle execution and reproducibility issues. All the data and instructions were provided from Strozzi F. et al. (2019) Scalable Workflows and Reproducible Data Analysis for Genomics. In: Anisimova M. (eds) Evolutionary Genomics. Methods in Molecular Biology, vol 1910. Humana, New York, NY and linked to https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git. 
 Action plan:
-create and deploy a docker containers  to run 
+create and deploy docker containers to run different work flows 
+
 
 **1) ** I deployed the CWL, Snakemake and Nextflow images on the instance "CyberCarpentry_2019". I cloned the github repository provided in the book chapter and created Docker file for 3 of the workflows. git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git
 •	A) I encountered the error "gcc directory not found". I tried updating python version but did not work. Finally I pulled the CWL image from nvk747/cwl_docker2 and created the container. I then transferred the data and CWL files from my home directory to the container. I ran the workflow using the command
