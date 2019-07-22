@@ -38,8 +38,10 @@ I installed snakemake from conda.
 * install cwl-runner
 
      `virtualenv -p python2 venv   # Create a virtual environment, can use python3 as well`
-     `source venv/bin/activate     # Activate environment before installing cwltool`
-     `pip install cwlref-runner`
+     
+      `source venv/bin/activate     # Activate environment before installing cwltool`
+     
+      `pip install cwlref-runner`
 
 * run 
      `CWL/workflow.cwl --clusters data`
