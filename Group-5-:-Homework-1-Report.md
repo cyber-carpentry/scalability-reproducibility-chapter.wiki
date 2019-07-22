@@ -4,11 +4,11 @@ Since the emphasis was on reproducibility, attempts were made to run all the wor
 ## Common Workflow Language (CWL)
 * The CWL workflow docker was pulled from https://hub.docker.com/r/evolutionarygenomics/scalability_cwl
 
-* Apparently, this docker does not install `nodejs` which is required for execution by the CWL workflow engine. Therefore the docker file had to be edited to accomodate the installation of `nodejs`. Subsequently, a new docker image was built for executing the CWL workflow. Also, `pip` has some problems in installing the cwl worflow engine. Therefore `apt-get` was used in the Dockerfile to install `cwltool`
+* Apparently, this docker does not install `nodejs` which is required for execution by the CWL workflow engine. Therefore, the docker file had to be edited to accomodate the installation of `nodejs`. Subsequently, a new docker image was built for executing the CWL workflow. Also, `pip` has some problems in installing the cwl worflow engine. Therefore `apt-get` was employed in the Dockerfile for installing the `cwltool`
 
-* Next, the workflow is made of 5 cwl scripts which are called sequentially while executing the workflow. The `workflow.cwl` calls the `per_cluster_workflow.cwl` which executes the entire workflow for each gene family cluster. The `per_cluster_workflow.cwl` calls the `clustalo.cwl`, `codeml.cwl` and `pal2nal.cwl` files which execute the individual workflow steps. Changes had to be made to the `clustalo.cwl` and `codemal.cwl` scripts since docker images they are trying to pull from online docker registries are not available anymore. Specifically, the `dockerPull` command in the `clustalo.cwl` file was changed from `biocontainers/clustal-omega` to `biocontainers/clustal-omega:v1.2.1_cv5`. Similarly, the `dockerPull` command in the `codeml.cwl` was changes from `quay.io/biocontainers/paml` to `quay.io/biocontainers/paml:4.9--h14c3975_4`
+* Next, the workflow is made up of 5 `cwl` scripts which are called sequentially while executing the workflow. The `workflow.cwl` calls the `per_cluster_workflow.cwl` which in-turn executes the entire workflow for each gene family cluster in the data directory. The `per_cluster_workflow.cwl` calls the `clustalo.cwl`, `codeml.cwl` and `pal2nal.cwl` files which execute the individual workflow steps. Changes had to be made to the `clustalo.cwl` and `codemal.cwl` scripts since docker images they are trying to pull from online docker registries are not available anymore. Specifically, the `dockerPull` command in the `clustalo.cwl` file was changed from `biocontainers/clustal-omega` to `biocontainers/clustal-omega:v1.2.1_cv5`. Similarly, the `dockerPull` command in the `codeml.cwl` was changes from `quay.io/biocontainers/paml` to `quay.io/biocontainers/paml:4.9--h14c3975_4`
 
-* Finally, the workflow was executed through the CWL docker image by bind mounting the `data` directory and `CWL` files directory inside docker at `/` using the following command:
+* Finally, the workflow was executed through the `CWL` docker image by bind mounting the `data` directory and `CWL` files directory inside docker at `/` using the following command:
 `docker run -v CWL/:/CWL -v data/:/data cwl CWL/workflow.cwl --clusters data`
 
 
@@ -18,19 +18,19 @@ Since the emphasis was on reproducibility, attempts were made to run all the wor
 * Subsequently, the workflow was executed through the docker using the following command:
 `docker run -v Snakemake/:/Snakemake -v data/:/data -w /Snakemake evolutionarygenomics/scalability_snakemake snakemake -j 10`
 
-* The `-v` flag mounts the data directory and the Snakemake directory containing the snakefile inside the docker at `/`. The `-w` flag sets the working directory as `Snakemake` directory since we need to `cd` in to the directory to run the snakefile as instructed in the paper. The `-j` flag runs the workflow on multiple (10) cores.
+* The `-v` flag mounts the data directory and the `Snakemake` directory containing the `snakefile` inside the docker at `/`. The `-w` flag sets the working directory as the`Snakemake` directory since we need to `cd` in to the directory to run the `snakefile` as instructed in the paper. The `-j` flag runs the workflow on multiple (10) cores.
 
 ## Nextflow
-* The docker image was pull from https://hub.docker.com/r/evolutionarygenomics/scalability
+* The docker image containing all the programs was pulled from https://hub.docker.com/r/evolutionarygenomics/scalability
 
-* This workflow engine directly takes the docker image as an argument for running the workflow. Java 8 is required by nextflow. Then, nextflow was installed using following commands:
+* This workflow engine directly takes the docker image as an argument for running the workflow. Java 8 is required by `nextflow`. The `nextflow` tool was installed using following commands:
 `curl -s https://get.nextflow.io | bash`
-The nextflow executable is downloaded into the working directory
+The `nextflow` executable is downloaded into the working directory
 
-* Subsequently, the workflow was executed using the nextflow engine with the docker container as an argument:
+* Subsequently, the workflow was executed using the `nextflow` engine with the docker container as an argument:
 `./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability`
 
-The different workflow engines described in the paper have different modes of execution and different levels of complexity in workflow building and execution. The `nextflow` tool seems to be the easiest and most straightforward in building the workflow and execution. The workflow tool takes a docker image as a command-line argument which contains all the tools required for execution of workflow. Since the `nextflow` executable is run from host system and not the container, the execution might run into problems on different systems. On the other hand, the `CWL` workflow tool can be installed and initiated from inside a container but might have problems installing the tool inside the container. Also, the process of building or defining a workflow through `CWL` seem complicated as compared to `nextflow` and `snakemake`. Finally, the `snakemake` workflow tool can also be executed through a container with multiple cores. Defining/building a workflow in also seems to be easier in `snakemake` than `CWL` or `nextflow`
+The different workflow engines described in the paper have different modes of execution and different levels of complexity in workflow building and execution. The `nextflow` tool seems to be the easiest and most straightforward in  workflow execution. The workflow tool takes a docker image as a command-line argument containing all the tools required for execution of workflow. Since the `nextflow` executable is run from host system and not the container, the execution might run into problems on different systems. On the other hand, the `CWL` workflow tool can be installed and initiated from inside a container but might have  some installation problems. Also, the process of building or defining a workflow through `CWL` seem complicated as compared to `nextflow` and `snakemake`. Finally, the `snakemake` workflow tool can also be executed through a container with multiple cores. Defining/building a workflow in also seems to be easier in `snakemake` than `CWL` or `nextflow`
 
 
 # SUMEGHA GODARA
