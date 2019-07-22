@@ -96,7 +96,8 @@ docker run document: https://docs.docker.com/engine/reference/commandline/run/ o
 snakemake command document: https://snakemake.readthedocs.io/en/stable/executable.html
 
 ## 4. Task-2: Run CWL, GWL, Nextflow on single node
-- Assume using same approaches as described in Task-1 should work.
+- jayadev joshi [1:41 AM]
+Hey if anyone is feeling trouble in installing guix I found very useful script "https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh" run as root, Once installed, Guix can be updated by running "guix pull". Run  "guix install gwl " to install gwl tool for workflow (edited) 
 
 ## 5. Task-3: Run snakemake on multiple nodes
 This has to do with the Snakefile
