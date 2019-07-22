@@ -1,6 +1,6 @@
 1. Working environments to run example workflows
 
-   _Snakemake_
+   ****_Snakemake_****
    ```sh
    git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
    docker pull evolutionarygenomics/scalability_snakemake
@@ -10,7 +10,7 @@
    snakemake
    ```
 
-   _CWL_
+   ****_CWL_****
 
    ```sh
    git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
@@ -43,6 +43,34 @@
    docker run -v ${HOME}/scalability-reproducibility-chapter/:/repo -it ${DOCKERHUB_USERNAME}/cwl sh
    cd repo
    CWL/workflow.cwl --clusters data
+   ```
+   
+   ****_NextFlow_****
+
+   ```sh
+   git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
+   docker pull nextflow/nextflow
+   docker run -v /var/run/docker.sock:/var/run/docker.sock -v ${HOME}/src_v2/:/repo -it nextflow/nextflow sh
+   cd repo
+   curl -s https://get.nextflow.io | bash
+   ./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability
+   ```
+   
+   We kept getting the following error with the script above: 
+
+   ```sh
+   WARN: Killing pending tasks (6)
+   ERROR ~ Error executing process > 'clustalOmega (1)'
+   Caused by:
+     Process `clustalOmega (1)` terminated with an error exit status (1)
+   Command executed:
+     clustalo -i cluster00033/aa.fa --guidetree-out=cluster00033/aa.ph > cluster00033/aa.aln
+   Command exit status:
+     1
+   Command output:
+     (empty)
+   Command error:
+     /bin/bash: .command.sh: No such file or directory
    ```
 
 2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
