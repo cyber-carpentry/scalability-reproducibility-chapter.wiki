@@ -66,3 +66,6 @@ Storage of 100GB on Google Cloud Storage = $2.60/month
 
       docker run -it -v ${HOME}/scalability-reproducibility-chapter/data/:/data -v ${HOME}/scalability-reproducibility-chapter/CWL/:/cwl nvk747/cwl_docker2:latest`
    
+## Acknowledgments
+
+Thank you, Vijay, for sharing your image with us!
