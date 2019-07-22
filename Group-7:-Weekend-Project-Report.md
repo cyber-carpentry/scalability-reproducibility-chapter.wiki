@@ -99,6 +99,60 @@ snakemake command document: https://snakemake.readthedocs.io/en/stable/executabl
 - Assume using same approaches as described in Task-1 should work.
 
 ## 5. Task-3: Run snakemake on multiple nodes
+This has to do with the Snakefile
+```
+TARGETS = list(map(lambda n: "../data/cluster%05d/results0-3.txt" % n, range(1, 73)))
+
+rule all:
+  input:
+    expand("{cwd}/{target}", cwd=os.getcwd(), target=TARGETS)
+
+rule clustal:
+  input:
+    "{cluster}/aa.fa"
+  output:
+    guidetree = "{cluster}/aa.ph",
+    align = "{cluster}/aa.aln"
+  shell:
+    "clustalo -i {input} --guidetree-out={output.guidetree} > {output.align}"
+
+rule pal2nal:
+  input:
+    "{cluster}/aa.aln"
+  output:
+    "{cluster}/alignment.phy"
+  shell:
+    "pal2nal.pl -output paml {input} {wildcards.cluster}/nt.fa > {output}"
+
+rule codeml:
+  input: "{cluster}/alignment.phy"
+  output: "{cluster}/results0-3.txt"
+  shell:
+    "cd {wildcards.cluster}; echo | codeml ../paml0-3.ctl"
+
+```
+
+Snakefile syntax from https://snakemake.readthedocs.io/en/stable/snakefiles/writing_snakefiles.html
+```
+snakemake  = statement | rule | include | workdir
+rule       = "rule" (identifier | "") ":" ruleparams
+include    = "include:" stringliteral
+workdir    = "workdir:" stringliteral
+ni         = NEWLINE INDENT
+ruleparams = [ni input] [ni output] [ni params] [ni message] [ni threads] [ni (run | shell)] NEWLINE snakemake
+input      = "input" ":" parameter_list
+output     = "output" ":" parameter_list
+params     = "params" ":" parameter_list
+log        = "log" ":" parameter_list
+benchmark  = "benchmark" ":" statement
+message    = "message" ":" stringliteral
+threads    = "threads" ":" integer
+resources  = "resources" ":" parameter_list
+version    = "version" ":" statement
+run        = "run" ":" ni statement
+shell      = "shell" ":" stringliteral
+```
+
 
 
 ## Questions & Answers
