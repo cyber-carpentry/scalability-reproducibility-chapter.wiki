@@ -15,6 +15,7 @@ $ CWL/workflow.cwl --clusters data
   - Got syntax error
 
 B. GWL
+a. Install [GUIX](https://guix.gnu.org/manual/en/html_node/Binary-Installation.html)
 
 C. Snakemake
 a. Install snakemake from the source 
