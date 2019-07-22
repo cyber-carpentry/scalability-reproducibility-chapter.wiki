@@ -3,7 +3,7 @@
 ## Group members
 - Chen 👩‍🎓
 - Jayadev 👨‍🎓
-- An 👨‍🎓 
+- An 👨‍🎓
 
 ## 1. Overview of the project
 
@@ -72,6 +72,16 @@ RUN chmod +x /usr/local/bin/pal2nal.pl
 # RUN conda install -y -c bioconda snakemake=4.2.0 # THIS LINE IS WRONG
 RUN pip install snakemake==4.2.0
 ```
+
+### 3.2 Approach-2: pull a pre-built image from DockerHub
+#### 3.2.1 findings
+- Pull a pre-built image is straightforward and make like easier.
+- For our own research, we definitely want to publish container on DockerHub.
+- A GitHub repository links should be provided on the DockerHub page. The repository should have Dockerfile and app script and data
+
+#### 3.1.2 work log
+- [x] create a VM on Jetstream using the image "CyberCarpentry_2019" 
+
 
 
 ## Questions & Answers
