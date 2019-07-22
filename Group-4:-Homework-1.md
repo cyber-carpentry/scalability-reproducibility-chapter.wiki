@@ -1,7 +1,7 @@
-**Homework 1**
+# Homework 1
 -----------
 
-1. Prepare working environment and run examples.
+## 1. Prepare working environment and run examples.
 
 Clone the Github repository and build the container.
 
@@ -20,13 +20,13 @@ For CWL:
     docker run -it -v ${HOME}/scalability-reproducibility-chapter/data/:/data -v ${HOME}/scalability-reproducibility-chapter/CWL/:/cwl nvk747/cwl_docker2:latest
     cwl-runner /cwl/workflow_simple.cwl /cwl/workflow_simple-job.yaml
 
-2. Compare syntaxes.
+## 2. Compare syntaxes.
 
 Snakemake's syntax is grouped by rules with an input and output for each rule.
 
 CWL describes requirements, all of the inputs, all of the outputs, and then the workflow steps.
 
-3. Cost
+## 3. Cost
 
 Storage of 100GB on Amazon S3 Standard = $2.30/month
 
