@@ -134,6 +134,9 @@ Reopen a new terminal, you can use the new conda command to install software pac
 Script – three steps: 
 - “extract_clusters”: input is directory of clusters, three output files are proteins, nucleotides, names; this step sorts the input clusters one by one, based on the basenames (is this a more simplified process than the other two?)
 - “per_cluster_workflow.cwl”: uses output from “extract_clusters” to create the results file and a scatter plot (?) of the results
+- Time used: 1:25:36
+- INFO [job codeml_72] Max memory used: 962MiB
+- INFO [job codeml_72] completed success
 
 #### GWL (longest code, most complex and easy to get issues)
 -	Requires modules from guix, includes deployment; requires a lot more lines of code
