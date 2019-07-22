@@ -44,6 +44,9 @@ Storage of 100GB on Amazon S3 Standard = $2.30/month
 
 Storage of 100GB on Google Cloud Storage = $2.60/month
 
+Compute cost on Google Cloud: $0.031611 per core hour => $3.1611 per hour for our problem
+Compute cost on Amazon: a "large" instance is 2 vCPUs at $0.10/hour => $5.00 per hour for our problem
+
 ## 4. Difficulties
 
 * The first problem was in pulling the images for Snakemake. It was because DockerHub has as the latest version this image:
