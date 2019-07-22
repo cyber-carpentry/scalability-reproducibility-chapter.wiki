@@ -113,5 +113,4 @@ Since the emphasis was on reproducibility, attempts were made to run all the wor
 * The docker image was pull from https://hub.docker.com/r/evolutionarygenomics/scalability
 
 * This workflow engine directly takes the docker image as an argument for running the workflow. Java 8 is required by nextflow. Then, nextflow was installed using following commands:
-
 `curl -s https://get.nextflow.io | bash`
