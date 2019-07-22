@@ -75,12 +75,15 @@
 
 2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
-***_GWL_**** 
-requires loading lots of modules; setting definitions, 
+***_GWL_***
+requires loading lots of modules; setting definitions
+
 ***_Nextflow_***
 relatively simple, short series of inputs as file names
+
 ***_Snakemake_***
 the most similar to Nextflow in that they each have processes that you provide inputs in a straightforward manner
+
 ***_CWL_*** 
 organization is fundamentally different; relies on a directory of files to define inputs as well as input files
 
