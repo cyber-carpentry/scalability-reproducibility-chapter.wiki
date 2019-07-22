@@ -4,7 +4,7 @@
    ```shell
    git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
    docker pull evolutionarygenomics/scalability_snakemake
-   docker run -v ${HOME}/scalability-reproducibility-chapter/:/repo -it      evolutionarygenomics/scalability_snakemake sh
+   docker run -v ${HOME}/scalability-reproducibility-chapter/:/repo -it evolutionarygenomics/scalability_snakemake sh
    cd repo
    cd Snakemake
    snakemake
