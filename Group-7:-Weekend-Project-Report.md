@@ -95,8 +95,13 @@ docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
 docker run document: https://docs.docker.com/engine/reference/commandline/run/ or `docker run --help`
 snakemake command document: https://snakemake.readthedocs.io/en/stable/executable.html
 
+## 4. Task-2: Run CWL and Debian on single node
+- Assume using same approaches as described in Task-1 should work.
+
+## 5. Task-3: Run snakemake on multiple nodes
 
 
 ## Questions & Answers
 - Where (embarrassing) parallel is happening?
+
 
