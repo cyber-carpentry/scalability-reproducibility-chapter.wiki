@@ -26,12 +26,12 @@
 
 ## 3. Task-1: Run snakemake on single node
 ### 3.1 Approach-1: build docker image using dockerfile
-**findings**
+#### 3.1.1 findings
 - The Dockerfile is out of date, need to make some minor changes to build docker image
 - The out-of-date Dockerfile may reduce reproducibility, a better approach is pull pre-build docker image from DockerHub
 - However, Dockerfile is important. Because it shows what is happening under the hood. And users can edit the file for their task.
 
-**work log**
+#### 3.1.2 work log
 - [x] create a VM on Jetstream using the image "CyberCarpentry_2019" 
 - [x] create a volume and attach to the VM
 - [x] clone the GitHub repository to the volume 
@@ -42,8 +42,23 @@ git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-ch
 ```
 docker build -t snakemake-image -f Dockerfile.snakemake .
 ```
+AND IT FAILED, below is the error message:
+```
+InvalidArchiveError('Error with archive /usr/local/pkgs/libgfortran-ng-7.3.0-hdf63c60_0.conda.  You probably need to delete and re-download or re-create this file.  Message from libarchive was:\n\nCan\'t initialize filter; unable to run program "zstd -d -qq" (errno=22, retcode=-30, archive_p=94069319569600)')
+```
+Problem should be in the Dockerfile.snakemake file
+```
+FROM conda/miniconda3
+RUN conda config --add channels conda-forge
+RUN conda install -y perl=5.22.0
+RUN conda install -y -c bioconda paml=4.9 clustalo=1.2.4 wget=1.19.1
+ADD pal2nal.pl /usr/local/bin/pal2nal.pl
+RUN chmod +x /usr/local/bin/pal2nal.pl 
 
+# For Snakemake
+RUN conda install -y -c bioconda snakemake=4.2.0
 
+```
 
 
 ## Questions & Answers
