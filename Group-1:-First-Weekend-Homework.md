@@ -9,7 +9,8 @@ Our attempts to run the four example overflows encountered many errors.  We've d
 
 A. CWL
 1. Prepare CWL implementationpip install cwlref-runner
-`$ pip install cwltool`
+
+   `$ pip install cwltool`
 2. Run the example from the repository tree
 
    `$ CWL/workflow.cwl --clusters data`
@@ -18,38 +19,53 @@ A. CWL
 
 B. GWL
 1. Install [GUIX](https://guix.gnu.org/manual/en/html_node/Binary-Installation.html) by downloading and running the [shell scritpt](https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh). You can download the shell script as:
-`$ wget https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh`
-and run the scripty
-`$ sh guix-install.sh`
+
+   `$ wget https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh`
+
+and run the shell script to install:
+
+   `$ sh guix-install.sh`
 2. 
 
 C. Snakemake
 1. Install snakemake from the source 
-`$ git clone https://bitbucket.org/snakemake/snakemake.git`
-`$ cd snakemake`
-`$ virtualenv -p python3 .venv`
-`$ source .venv/bin/activate`
-`$ python setup.py install`
-(https://snakemake.readthedocs.io/en/stable/getting_started/installation.html#installing-from-source)
+
+   `$ git clone https://bitbucket.org/snakemake/snakemake.git`
+
+   `$ cd snakemake`
+
+   `$ virtualenv -p python3 .venv`
+
+   `$ source .venv/bin/activate`
+
+   `$ python setup.py install`
+
+[Check to how install from source code](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html#installing-from-source)
 2. Prepare Miniconda3 for installing packages
+
 `$ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh`
+
 `$ bash Miniconda3-latest-Linux-x86_64.sh`
-(https://snakemake.readthedocs.io/en/stable/tutorial/setup.html#step-1-installing-miniconda-3)
+
+[Check how to setup miniconda-3](https://snakemake.readthedocs.io/en/stable/tutorial/setup.html#step-1-installing-miniconda-3)
+
 Reopen a new terminal, you can use the new conda command to install software packages
 3. Prepare the bioconda snakemake tool
-`$ conda install -y -c bioconda snakemake=4.2.0`
+
+   `$ conda install -y -c bioconda snakemake=4.2.0`
 4. Run the example from the repository tree
-`$ cd Snakemake`
-`$ snakemake -n`
+
+   `$ cd Snakemake`
+
+   `$ snakemake -n`
 5. got results folder [paml_results]
-6. present the workflow graph
-still working on that.
+6. present the workflow graph still working on that.
 
 D. Nextflow
-`curl -s https://get.nextflow.io | bash`
-  - Requires Java (not on the image, despite the information indicated in the "tags"; this was installed following the instructions on: https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-on-ubuntu-18-04
+   `curl -s https://get.nextflow.io | bash`
+  - Requires Java (not on the image, despite the information indicated in the "tags"; this was installed following the instructions on: [link](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-on-ubuntu-18-04)
 ./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability -with-dag workﬂow.pdf
-  - Requires Graphviz; this was installed following the instructions on: https://www.katrinasiegfried.com/single-post/2018/10/24/Installing-GraphViz-on-Linux-Ubuntu-1804LTS; https://packages.ubuntu.com/cosmic/graphviz
+  - Requires Graphviz; this was installed following the instructions on: [link](https://www.katrinasiegfried.com/single-post/2018/10/24/Installing-GraphViz-on-Linux-Ubuntu-1804LTS); Package [link](https://packages.ubuntu.com/cosmic/graphviz) to graphviz.
   - This script generated a PDF showing the workflow.
 
 2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
