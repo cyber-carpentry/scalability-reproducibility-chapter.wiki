@@ -9,15 +9,39 @@ Using one of the packaging or container systems described (e.g., Conda, Guix, or
 Our attempts to run the four example overflows encountered many errors.  We've detailed here the steps taken to resolve these issues.
 
 ### A. CWL
-1. Prepare CWL implementationpip install cwlref-runner
+1. Start a new instance or redo git clone after change the folder name of "data", in case that the data clusters have been revised after running other workflow tools like snakemake. 
+2. Git clone scalability-reproducibility-chapter
+   `$ git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git`
+   `$ cd scalability-reproducibility-chapter`
+3. setups virtual environments 
+   `$ virtualenv -p python2 venv`   # Create a virtual environment, can use `python3` as well
+   `$ source venv/bin/activate`     # Activate environment before installing `cwltool`
+[Check how to setup env](https://github.com/common-workflow-language/cwltool)
+4. Install cwlref-runner
+   `$ pip install cwlref-runner`
+5. Run the example
+   `$ CWL/workflow.cwl --clusters data`
+    > got the error "Command '['docker', 'pull', 'biocontainers/clustal-omega']' returned non-zero exit status 1." in the clustal file.
+    - Something goes wrong with the image 'biocontainers/clustal-omega'. When you search this container in docker docs (https://hub.docker.com/r/biocontainers/clustal-omega/tags), you can see that there are three version tags without the latest version. This means that the tag information should also be mentioned when docker pull this image. 
+   `$ cd CWL`
+   `$ nano clustalo.cwl`
+      `dockerPull: biocontainers/clustal-omega/tags: v1.2.1_cv5`
+   `$ cd ..`
+   
+   `$ CWL/workflow.cwl --clusters data`
+    > got the error "Docker image pal2nal not found" in pal2nal file.
+    - Similar issues with the docker pull image. Search the image resource (image name and tag/version) and revise the docker pull image in pal2nal.cwl file (https://bioconda.github.io/recipes/pal2nal/README.html).
+   `$ nano pal2nal.cwl`
+      `dockerPull: quay.io/biocontainers/pal2nal:14.1--pl526_0`
 
-   `$ pip install cwltool`
-
-2. Run the example from the repository tree
+   `$ CWL/workflow.cwl --clusters data`
+    > got the error "Command '['docker', 'pull', 'quay.io/biocontainers/paml']' returned non-zero exit status 1." in the codeml file.
+    - Similar issues with the docker pull image. Search the image resource and revise the docker pull image in codeml.cwl file (https://quay.io/repository/biocontainers/paml?tag=latest&tab=tags).
+   `$ nano codeml.cwl`
+       `dockerPull: quay.io/biocontainers/paml:4.9--h14c3975_4`
 
    `$ CWL/workflow.cwl --clusters data`
 
-   `- Got syntax error`
 
 ### B. GWL
 1. Install [GUIX](https://guix.gnu.org/manual/en/html_node/Binary-Installation.html) by downloading and running the [shell scritpt](https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh). You can download the shell script as:
@@ -67,22 +91,17 @@ There are also alternative installation methods, however, installing through the
 1. Install snakemake from the source 
 
    `$ git clone https://bitbucket.org/snakemake/snakemake.git`
-
    `$ cd snakemake`
-
    `$ virtualenv -p python3 .venv`
-
    `$ source .venv/bin/activate`
-
    `$ python setup.py install`
 
-[Check to how install from source code](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html#installing-from-source)
+[Check how to install from source code](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html#installing-from-source)
 
 2. Prepare Miniconda3 for installing packages
 
-`$ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh`
-
-`$ bash Miniconda3-latest-Linux-x86_64.sh`
+   `$ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh`
+   `$ bash Miniconda3-latest-Linux-x86_64.sh`
 
 [Check how to setup miniconda-3](https://snakemake.readthedocs.io/en/stable/tutorial/setup.html#step-1-installing-miniconda-3)
 
@@ -95,12 +114,11 @@ Reopen a new terminal, you can use the new conda command to install software pac
 4. Run the example from the repository tree
 
    `$ cd Snakemake`
-
    `$ snakemake -n`
 
 5. got results folder [paml_results]
 
-6. present the workflow graph still working on that.
+6. difficult to present the workflow graph.
 
 ### D. Nextflow
    `curl -s https://get.nextflow.io | bash`
@@ -113,7 +131,7 @@ Reopen a new terminal, you can use the new conda command to install software pac
    Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
 #### CWL (second longest code; some documentation; reminded me of python)
-Script – two steps: 
+Script – three steps: 
 -	“extract_clusters”: input is directory of clusters, three output files are proteins, nucleotides, names; this step sorts the input clusters one by one, based on the basenames (is this a more simplified process than the other two?)
 -	“per_cluster_workflow.cwl”: uses output from “extract_clusters” to create the results file and a scatter plot (?) of the results
 
@@ -128,8 +146,13 @@ Defines 3 rules:
 -	Pal2nal: takes results of “align” and runs it through paml (?)
 -	Codem1: takes results of previous step, runs it through codem1 and outputs the results as a text file
 
+
 #### Nextflow (easiest one to get working, second shortest code)
 Defines 3 processes, also similar to Snakemake and GWL
+Duration    : 3h 52m 53s
+CPU hours   : 10.2
+Succeeded   : 216
+Easy to present the workflow graph
 
 ### Q3 - Answer.
    Use the Amazon EC2 calculation sheet, and calculate how much it would cost to store 100 GB in S3, and execute a calculation on 100 “large” nodes, each reading 20 GB of data. Do the same for another cloud provider.
