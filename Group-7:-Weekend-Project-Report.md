@@ -79,8 +79,21 @@ RUN pip install snakemake==4.2.0
 - For our own research, we definitely want to publish container on DockerHub.
 - A GitHub repository links should be provided on the DockerHub page. The repository should have Dockerfile and app script and data
 
-#### 3.1.2 work log
-- [x] create a VM on Jetstream using the image "CyberCarpentry_2019" 
+#### 3.2.2 work log
+- [x] go to the DockerHub repository, and pull the image
+```
+docker pull evolutionarygenomics/scalability_snakemake
+```
+- [x] check if the image has been built
+```
+docker images
+```
+- [x] run the image using `docker run` command.
+```
+docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
+```
+docker run document: https://docs.docker.com/engine/reference/commandline/run/ or `docker run --help`
+snakemake command document: https://snakemake.readthedocs.io/en/stable/executable.html
 
 
 
