@@ -47,7 +47,8 @@ RUN apt-get -y install nodejs
 The CWL was executed using the following command:
 **cwl-runner workflow_simple.cwl workflow_simple-job.yaml**
 
-## Execution of Nextflow pal2nal.pl pipeline: Docker image was created using Dockerfile and pal2nal.pl
+## Execution of Nextflow pal2nal.pl pipeline
+Docker image was created using Dockerfile and pal2nal.pl
 
 FROM conda/miniconda3
 RUN conda config --add channels conda-forge
@@ -58,7 +59,13 @@ RUN chmod +x /usr/local/bin/pal2nal.pl
 install nextflow reference engine
 RUN conda install -c bioconda nextflow=19.04.1
 
+## **Things learned during this exercise:**
 
+1. This short project helped in understanding the concept of scalability from single to the multistaged running of files. Running many files in a simple and reproducible manner using Docker/Singularity/program management. 
+  
+2. Package Versions needs to be checked and an update should be done.
+3. Specify the Version explicitly in each docker-file for all packages.
+4. 
 **1) ** I deployed the CWL, Snakemake and Nextflow images on the instance "CyberCarpentry_2019". I cloned the github repository provided in the book chapter and created Docker file for 3 of the workflows. git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git
 •	A) I encountered the error "gcc directory not found". I tried updating python version but did not work. Finally I pulled the CWL image from nvk747/cwl_docker2 and created the container. I then transferred the data and CWL files from my home directory to the container. I ran the workflow using the command
 •	B) SnakeMake: I installed snakemake from conda.
