@@ -28,7 +28,7 @@ If you try to stop the Snakemake workflow using Ctrl + C, Snakemake will continu
 
 and select
     
-    yes 
+    y
 
 to stop your previous Snakemake workflow from running.
 
