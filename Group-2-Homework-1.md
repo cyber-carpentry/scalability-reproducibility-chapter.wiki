@@ -44,34 +44,23 @@
    cd repo
    CWL/workflow.cwl --clusters data
    ```
+
+    _Troubleshooting_
+   We ran Snakemake first and then CWL. However Snakemake makes files in the data directory, which then disrupts CWLs ability to run the workflow correctly. Pulling from the GitHub repo again to get a fresh data folder solved this problem.
    
    ****_NextFlow_****
 
    ```sh
    git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
-   docker pull nextflow/nextflow
-   docker run -v /var/run/docker.sock:/var/run/docker.sock -v ${HOME}/src_v2/:/repo -it nextflow/nextflow sh
-   cd repo
+   sudo apt update
+   sudo apt install openjdk-11-jre-headless
+   cd scalability-reproducibility-chapter
    curl -s https://get.nextflow.io | bash
    ./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability
    ```
    
-   We kept getting the following error with the script above: 
-
-   ```sh
-   WARN: Killing pending tasks (6)
-   ERROR ~ Error executing process > 'clustalOmega (1)'
-   Caused by:
-     Process `clustalOmega (1)` terminated with an error exit status (1)
-   Command executed:
-     clustalo -i cluster00033/aa.fa --guidetree-out=cluster00033/aa.ph > cluster00033/aa.aln
-   Command exit status:
-     1
-   Command output:
-     (empty)
-   Command error:
-     /bin/bash: .command.sh: No such file or directory
-   ```
+   _Troubleshooting_
+   We thought initially that nextflow was supposed to be run inside a docker container. We later realized that the command ```sh -with-docker ``` is what calls the docker image to use.
 
 2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
