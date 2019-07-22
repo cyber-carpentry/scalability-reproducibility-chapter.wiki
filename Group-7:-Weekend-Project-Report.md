@@ -5,7 +5,7 @@
 - Jayadev 👨‍🎓
 - An 👨‍🎓 
 
-## Overview of the project
+## 1. Overview of the project
 
 **Project goals**
 - [x] Learn how to contruct generalized, scalable and reproducible workflows (Explore multiple workflow management systems)
@@ -19,15 +19,18 @@
 **Project report format**
 - Deliverables should consist of a report on Github (one report per team). Post the link to your report at the bottom of this HackMD.
 
-## Materials
+## 2. Materials
 - Strozzi et al. 2019 paper: https://link.springer.com/protocol/10.1007%2F978-1-4939-9074-0_24
+- Strozzi et al. 2019 GitHub repository: https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
+- Strozzi et al. 2019 DockerHub repository: https://hub.docker.com/u/evolutionarygenomics/
 
-
-## Task-1: Run snakemake on single node
-
-
+## 3. Task-1: Run snakemake on single node
+### 3.1 Approach-1: build docker image using dockerfile
+- [x] create a VM on Jetstream using the image "CyberCarpentry_2019" 
+- [x] create a volume and attach to the VM
+- [x] 
 
 
 ## Questions & Answers
-- 
+- Where (embarrassing) parallel is happening?
 
