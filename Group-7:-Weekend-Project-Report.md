@@ -26,9 +26,24 @@
 
 ## 3. Task-1: Run snakemake on single node
 ### 3.1 Approach-1: build docker image using dockerfile
+**findings**
+- The Dockerfile is out of date, need to make some minor changes to build docker image
+- The out-of-date Dockerfile may reduce reproducibility, a better approach is pull pre-build docker image from DockerHub
+- However, Dockerfile is important. Because it shows what is happening under the hood. And users can edit the file for their task.
+
+**work log**
 - [x] create a VM on Jetstream using the image "CyberCarpentry_2019" 
 - [x] create a volume and attach to the VM
-- [x] 
+- [x] clone the GitHub repository to the volume 
+```
+git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter
+```
+- [x] build image using Dockerfile.snakemake
+```
+docker build -t snakemake-image -f Dockerfile.snakemake .
+```
+
+
 
 
 ## Questions & Answers
