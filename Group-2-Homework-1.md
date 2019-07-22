@@ -45,7 +45,7 @@
    CWL/workflow.cwl --clusters data
    ```
 
-    Troubleshooting: We ran Snakemake first and then CWL. However Snakemake makes files in the data directory, which then disrupts CWLs ability to run the workflow correctly. Pulling from the GitHub repo again to get a fresh data folder solved this problem.
+   Troubleshooting: We ran Snakemake first and then CWL. However Snakemake makes files in the data directory, which then disrupts CWLs ability to run the workflow correctly. Pulling from the GitHub repo again to get a fresh data folder solved this problem.
    
 ****_NextFlow_****
 
