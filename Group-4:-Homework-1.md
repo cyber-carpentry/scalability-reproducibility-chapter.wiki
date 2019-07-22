@@ -34,16 +34,23 @@ Storage of 100GB on Google Cloud Storage = $2.60/month
 
 ## 4. Difficulties
 
-* The first problem was at the moment to pull the images for Snakemaker. It was because DockerHub has as latest version this image evolutionarygenomics/scalability, instead evolutionarygenomics/scalability_snakemake.
+* The first problem was in pulling the images for Snakemake. It was because DockerHub has as the latest version this image:
 
-* The other problem was setting up the different parameters needed for the command **docker run [OPTIONS] IMAGE [COMMAND] [ARG...]**.
+      evolutionarygenomics/scalability
 
-* The paper was not clear about the images, and confuse us thinking that evolutionarygenomics/scalability images will works for CWL but is not. So, in order to run the appropriate image Vijey help us shearing with us her images nvk747/cwl_docker2. After that some configuration about the data folder was required, this command help us for the configuration.  
+    instead of this image:
 
-***
+      evolutionarygenomics/scalability_snakemake.
 
- `docker run -it -v /home/carlos88/scalability-reproducibility-chapter/data/:/data -v /home/carlos88/scalability-reproducibility-chapter/CWL/:/cwl nvk747/cwl_docker2:latest`
+* The other problem was setting up the different parameters needed for the command 
+     
+      docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
 
-***
+* The paper was not clear about the images and confused us into thinking that evolutionarygenomics/scalability images would work for CWL, which is not true.  So, in order to run the appropriate image, Vijay helped us by sharing with us the images 
 
+      nvk747/cwl_docker2. 
+
+     After that, some configuration for the data folder was required.  This command helped us run the configuration:
+
+      docker run -it -v ${HOME}/scalability-reproducibility-chapter/data/:/data -v ${HOME}/scalability-reproducibility-chapter/CWL/:/cwl nvk747/cwl_docker2:latest`
    
