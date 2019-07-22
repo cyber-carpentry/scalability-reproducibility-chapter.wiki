@@ -8,39 +8,39 @@ Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We de
 Our attempts to run the four example overflows encountered many errors.  We've detailed here the steps taken to resolve these issues.
 
 A. CWL
-a. Prepare CWL implementationpip install cwlref-runner
+1. Prepare CWL implementationpip install cwlref-runner
 $ pip install cwltool
-b. Run the example from the repository tree
+2. Run the example from the repository tree
 $ CWL/workflow.cwl --clusters data
   - Got syntax error
 
 B. GWL
-a. Install [GUIX](https://guix.gnu.org/manual/en/html_node/Binary-Installation.html) by downloading and running the [shell scritpt](https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh). You can download the shell script as:
+1. Install [GUIX](https://guix.gnu.org/manual/en/html_node/Binary-Installation.html) by downloading and running the [shell scritpt](https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh). You can download the shell script as:
 $ wget https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh
 and run the scripty
 $ sh guix-install.sh
-b.
+2.
 
 C. Snakemake
-a. Install snakemake from the source 
+1. Install snakemake from the source 
 $ git clone https://bitbucket.org/snakemake/snakemake.git
 $ cd snakemake
 $ virtualenv -p python3 .venv
 $ source .venv/bin/activate
 $ python setup.py install
 (https://snakemake.readthedocs.io/en/stable/getting_started/installation.html#installing-from-source)
-b. Prepare Miniconda3 for installing packages
+2. Prepare Miniconda3 for installing packages
 $ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 $ bash Miniconda3-latest-Linux-x86_64.sh
 (https://snakemake.readthedocs.io/en/stable/tutorial/setup.html#step-1-installing-miniconda-3)
 Reopen a new terminal, you can use the new conda command to install software packages
-c. Prepare the bioconda snakemake tool
+3. Prepare the bioconda snakemake tool
 $ conda install -y -c bioconda snakemake=4.2.0
-d. Run the example from the repository tree
+4. Run the example from the repository tree
 $ cd Snakemake
 $ snakemake -n
-e. got results folder [paml_results]
-f. present the workflow graph
+5. got results folder [paml_results]
+6. present the workflow graph
 still working on that.
 
 D. Nextflow
