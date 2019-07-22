@@ -93,7 +93,7 @@ organization is fundamentally different; relies on a directory of files to defin
    It depends on how you're the reading and treating the data in your process. In Amazon EC2, for an extra large a1.4xlarge server, which reads all 20 GB at once, it's $1265/hr for 1 hr/day for one month. If you're able to use less RAM and use an a1.large server $159 dollars/hr for one month.  S3 storage is $2.30/month. 
 In Microsoft Azure, 100GB storage is $2.08/month, the cost is $1500 for a 4 core 28GB of RAM for 30/hrs month.
 
-4._What we learned_
+4. _What we learned_
 Reproducible computing is a mythical creature. Reproducible computing is made all the more complex by open source software that may not have fully maintained error messages, resource pages, or even code bases. This means you should be careful about which platforms/code bases you adopt and proceed with caution if there is limited support, because the next person may not be able to figure out what you did easily. Even Docker may not properly account for every future reproduction. 
 
 _What was surprising_
