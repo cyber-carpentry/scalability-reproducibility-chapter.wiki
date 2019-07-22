@@ -75,17 +75,22 @@
 
 2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
+_GWL_requires loading lots of modules; setting definitions, 
+__Nextflow__relatively simple, short series of inputs as file names
+__Snakemake_the most similar to Nextflow in that they each have processes that you provide inputs in a straightforward manner
+_CWL_organization is fundamentally different; relies on a directory of files to define inputs as well as input files
+
 
 3. Use the Amazon EC2 calculation sheet, and calculate how much it would cost to store 100 GB in S3, and execute a calculation on 100 “large” nodes, each reading 20 GB of data. Do the same for another cloud provider.
 
    It depends on how you're the reading and treating the data in your process. In Amazon EC2, for an extra large a1.4xlarge server, which reads all 20 GB at once, it's $1265/hr for 1 hr/day for one month. If you're able to use less RAM and use an a1.large server $159 dollars/hr for one month.  S3 storage is $2.30/month. 
 In Microsoft Azure, 100GB storage is $2.08/month, the cost is $1500 for a 4 core 28GB of RAM for 30/hrs month.
 
-4. ### What we learned ###
-Reproducible computing is a mythical creature and made all the more complex by open source software that may not have fully maintained error messages, resource pages, or even code bases. This means you should be carefull about which platforms/code bases you adopt and proceed with caution if there is limited support, because the next person may not be able to figure out what you did easily. 
+4._What we learned_
+Reproducible computing is a mythical creature. Reproducible computing is made all the more complex by open source software that may not have fully maintained error messages, resource pages, or even code bases. This means you should be careful about which platforms/code bases you adopt and proceed with caution if there is limited support, because the next person may not be able to figure out what you did easily. Even Docker may not properly account for every future reproduction. 
 
-### What was surprising ###
+_What was surprising_
 We were surprised that so many files and workflows could break in so little time from publication. We were also surprised at how expensive it is to get computing hours at AWS and how cheap it is to store data.
 
-### What we would do differently ###
-If we were the authors of the paper, we would have very explicit step-by-step directions for how to pull the docker images and run the different workflows. The paper was unclear what the order of operations was supposed to be. We would also provide docker images that were set to auto-build so that they could be better maintained as software packages are updated.
+_What we would do differently_
+If we were the authors of the paper, we would have very explicit step-by-step directions for how to pull the docker images and run the different workflows. The paper was unclear what the order of operations was supposed to be. We would also provide docker images that were set to auto-build so that they could be better maintained as software packages are updated. From a project management perspective, Github's project management solutions are limiting because it is difficult to have conversations in context. We also need to be more explicit about making cards that only one person has responsibility for, to make progress tracking easier. 
