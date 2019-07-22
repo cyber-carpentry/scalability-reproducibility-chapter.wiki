@@ -30,6 +30,7 @@ The nextflow executable is downloaded into the working directory
 * Subsequently, the workflow was executed using the nextflow engine with the docker container as an argument:
 `./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability`
 
+The different workflow engines described in the paper have different modes of execution and different levels of complexity in workflow building and execution. The `nextflow` tool seems to be the easiest and most straightforward in building the workflow and execution. The workflow tool takes a docker image as a command-line argument which contains all the tools required for execution of workflow. Since the `nextflow` executable is run from host system and not the container, the execution might run into problems on different systems. On the other hand, the `cwl` workflow tool can be installed and initiated from inside a container but might have problems installing the tool inside the container. Also, the process of building or defining a workflow through `cwl` seem complicated as compared to `nextflow` and `snakemake`. Finally, the `snakemake` workflow tool can also be executed through a container with multiple cores. Defining/building a workflow in also seems to be easier in `snakemake` than `cwl` or `nextflow`
 
 
 # SUMEGHA GODARA
