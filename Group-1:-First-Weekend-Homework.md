@@ -3,7 +3,7 @@ First Weekend Homework
 Deliverables:
 1. Using one of the packaging or container systems described (e.g., Conda, Guix, or Docker), prepare a working environment to run the examples. Now try to run the workflows using the tools presented and appreciate the different approaches to execute the same example.
 
-Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We deployed the image in one of the instances that we created in-session this week.  We then cloned the repository provided by the authors and built our working environment using the Debian Dockerfile.  The was a relatively smooth process, but we realized that the command needed a destination "docker build -t scalability_debian -f Docker/Dockerfile.debian ." (last "." added from provided code).
+Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We deployed the image in one of the instances that we created in-session this week.  We then cloned the repository provided by the authors and built our working environment using the Debian Dockerfile.  The was a relatively smooth process, but we realized that the command needed a destination `docker build -t scalability_debian -f Docker/Dockerfile.debian` ." (last "." added from provided code).
 
 Our attempts to run the four example overflows encountered many errors.  We've detailed here the steps taken to resolve these issues.
 
@@ -11,6 +11,7 @@ A. CWL
 1. Prepare CWL implementationpip install cwlref-runner
 
    `$ pip install cwltool`
+
 2. Run the example from the repository tree
 
    `$ CWL/workflow.cwl --clusters data`
@@ -33,8 +34,17 @@ There are also alternative installation methods, however, installing through the
    `guix package -i gwl`
 
    There is a high chance that you might get an warning message given below:
+   > guile: warning: failed to install locale
+
+   > hint: Consider installing the `glibc-utf8-locales' or `glibc-locales' package and defining `GUIX_LOCPATH', along these lines:
+
+   > guix package -i glibc-utf8-locales
+   > export GUIX_LOCPATH="$HOME/.guix-profile/lib/locale"
 
 
+   > See the "Application Setup" section in the manual, for more info.
+   >guix: workflow: command not found
+   >Try `guix --help' for more information.
 
 C. Snakemake
 1. Install snakemake from the source 
