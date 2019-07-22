@@ -22,6 +22,16 @@ For CWL:
     docker run -it -v ${HOME}/scalability-reproducibility-chapter/data/:/data -v ${HOME}/scalability-reproducibility-chapter/CWL/:/cwl nvk747/cwl_docker2:latest
     cwl-runner /cwl/workflow_simple.cwl /cwl/workflow_simple-job.yaml
 
+If you try to stop the Snakemake workflow using Ctrl + C, Snakemake will continue to run on the container while returning you to outside the container.  In order to start another Snakemake workflow, you must first run
+ 
+    $ docker system prune
+
+and select
+    
+    yes 
+
+to stop your previous Snakemake workflow from running.
+
 ## 2. Compare syntaxes.
 
 Snakemake's syntax is grouped by rules with an input and output for each rule.
