@@ -87,5 +87,6 @@ Snakemake and nextflow were easier than the CWL and GWL. I could not figure out 
      `cd Snakemake`
      `snakemake`
 
-
+# Akshay Yadav
+Since the emphasis was on reproducibility, attempts were made to run all the workflows inside the containers provided at `https://hub.docker.com/u/evolutionarygenomics`
 
