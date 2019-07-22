@@ -12,9 +12,9 @@ A. CWL
 `$ pip install cwltool`
 2. Run the example from the repository tree
 
-`$ CWL/workflow.cwl --clusters data` &nbsp;
+   `$ CWL/workflow.cwl --clusters data`
 
-  `- Got syntax error`
+   `- Got syntax error`
 
 B. GWL
 1. Install [GUIX](https://guix.gnu.org/manual/en/html_node/Binary-Installation.html) by downloading and running the [shell scritpt](https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh). You can download the shell script as:
