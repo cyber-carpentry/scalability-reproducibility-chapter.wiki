@@ -7,7 +7,7 @@ We started an instance on Jetstream based on Ubuntu 18.04 Devel and Docker v1.22
 
 Clone the Github repository and build the container.
 
- 	$ git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git
+ 	git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git
   	cd scalability-reproducibility-chapter
   	cd Docker
   	docker build -t scalability .
