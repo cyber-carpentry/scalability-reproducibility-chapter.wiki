@@ -1,15 +1,15 @@
 # SUMEGHA GODARA
 
-###1)
+### 1)
 
 I deployed the CWL, Snakemake and Nextflow images on the instance "CyberCarpentry_2019". I cloned the github repository provided in the book chapter and created Docker file for 3 of the workflows. 
 `git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git`
  
 
-####(A) CWL
+#### (A) CWL
 I encountered the error "gcc directory not found". I tried updating python version but did not work. Finally I pulled the CWL image from nvk747/cwl_docker2 and created the container. I then transferred the data and CWL files from my home directory to the container using `docker run -it -v /home/sgo012/hw1/data:/data /home/sgo012/hw1/cwl:/cwl sgo012/cwl`. I ran the workflow using the command `cwl-runner workflow_simple.cwl workflow_simple-job.yaml`
 
-####(B) SnakeMake:
+#### (B) SnakeMake:
 I installed snakemake from lower version of conda. Changes made in Dockerfile as follows:
 
 `FROM conda/miniconda3`
@@ -25,10 +25,10 @@ I installed snakemake from lower version of conda. Changes made in Dockerfile as
 Ran the snakemake using following command: 
 `snakemake --cores 4` 
 
-####(C) NextFlow: Ran the nextflow using the following command
+#### (C) NextFlow: Ran the nextflow using the following command
 `nextflow run /nf/work.nf --ctl_file /data1/paml0-3.ctl`
 
-####(D) GWL: Could not figure this out.
+#### (D) GWL: Could not figure this out.
 
 * Reprudicibility requires keen attention to the errors in code or files. It is sometimes easier to build a code by yourself than reproduce from someone else's work as it takes hours to find one tiny mistake somewhere. 
 * At this level more instructions would be helpful at least for me. I get confuse with the order of steps. 
@@ -36,9 +36,9 @@ Ran the snakemake using following command:
 * Now after this homework I am a little comfortable building images, containers, data attachment to the containers, running workflows. 
 **Surprising** thing was the time taken for processing such a huge data using workflow managers.
 
-###2) Snakemake and nextflow were easier than the CWL and GWL. I could not figure out GWL. 
+### 2) Snakemake and nextflow were easier than the CWL and GWL. I could not figure out GWL. 
 
-###3)
+### 3)
 
 * Amazon AWS: cost to store 100 GB in S3(standard) = $2.30 per month
 * Microsoft Azure: cost to store 100 GB in (Archive) = $0.10 per month
