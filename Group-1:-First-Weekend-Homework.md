@@ -22,10 +22,19 @@ B. GWL
 
    `$ wget https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh`
 
-and run the shell script to install:
+   and run the shell script to install:
 
    `$ sh guix-install.sh`
-2. 
+
+There are also alternative installation methods, however, installing through the shell script is more reliable and recommended.
+ 
+2. After GUIX is installed, run the command below to install GWL
+   
+   `guix package -i gwl`
+
+   There is a high chance that you might get an warning message given below:
+
+
 
 C. Snakemake
 1. Install snakemake from the source 
@@ -41,6 +50,7 @@ C. Snakemake
    `$ python setup.py install`
 
 [Check to how install from source code](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html#installing-from-source)
+
 2. Prepare Miniconda3 for installing packages
 
 `$ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh`
@@ -50,15 +60,19 @@ C. Snakemake
 [Check how to setup miniconda-3](https://snakemake.readthedocs.io/en/stable/tutorial/setup.html#step-1-installing-miniconda-3)
 
 Reopen a new terminal, you can use the new conda command to install software packages
+
 3. Prepare the bioconda snakemake tool
 
    `$ conda install -y -c bioconda snakemake=4.2.0`
+
 4. Run the example from the repository tree
 
    `$ cd Snakemake`
 
    `$ snakemake -n`
+
 5. got results folder [paml_results]
+
 6. present the workflow graph still working on that.
 
 D. Nextflow
