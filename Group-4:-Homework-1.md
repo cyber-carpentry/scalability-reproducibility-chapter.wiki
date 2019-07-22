@@ -24,7 +24,7 @@ For CWL:
 
 If you try to stop the Snakemake workflow using Ctrl + C, Snakemake will continue to run on the container while returning you to outside the container.  In order to start another Snakemake workflow, you must first run
  
-    $ docker system prune
+    docker system prune
 
 and select
     
