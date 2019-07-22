@@ -85,5 +85,7 @@ In Microsoft Azure, 100GB storage is $2.08/month, the cost is $1500 for a 4 core
 Reproducible computing is a mythical creature and made all the more complex by open source software that may not have fully maintained error messages, resource pages, or even code bases. This means you should be carefull about which platforms/code bases you adopt and proceed with caution if there is limited support, because the next person may not be able to figure out what you did easily. 
 
 ### What was surprising ###
+We were surprised that so many files and workflows could break in so little time from publication. We were also surprised at how expensive it is to get computing hours at AWS and how cheap it is to store data.
 
 ### What we would do differently ###
+If we were the authors of the paper, we would have very explicit step-by-step directions for how to pull the docker images and run the different workflows. The paper was unclear what the order of operations was supposed to be. We would also provide docker images that were set to auto-build so that they could be better maintained as software packages are updated.
