@@ -61,7 +61,7 @@ RUN conda install -c bioconda nextflow=19.04.1
 
 ## **General things for programming**
 1. Specify the Version explicitly in each docker-file for all packages.
-2. Package Versions needs to be checked and an update should be done.
+2. Package Versions needs to be checked and an update should be done before creating an image.
 3. Adding comments to one`s code would make it easier to read. 
 
 ## **General lessons learned during this exercise:**  
