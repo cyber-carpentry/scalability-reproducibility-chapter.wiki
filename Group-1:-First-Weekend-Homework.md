@@ -1,9 +1,10 @@
 # First Weekend Homework
 
 ## Deliverables:
-1. Using one of the packaging or container systems described (e.g., Conda, Guix, or Docker), prepare a working environment to run the examples. Now try to run the workflows using the tools presented and appreciate the different approaches to execute the same example.
+### Q1 - Answer. 
+Using one of the packaging or container systems described (e.g., Conda, Guix, or Docker), prepare a working environment to run the examples. Now try to run the workflows using the tools presented and appreciate the different approaches to execute the same example.
 
-Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We deployed the image in one of the instances that we created in-session this week.  We then cloned the repository provided by the authors and built our working environment using the Debian Dockerfile.  The was a relatively smooth process, but we realized that the command needed a destination `docker build -t scalability_debian -f Docker/Dockerfile.debian` ." (last "." added from provided code).
+   Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We deployed the image in one of the instances that we created in-session this week.  We then cloned the repository provided by the authors and built our working environment using the Debian Dockerfile.  The was a relatively smooth process, but we realized that the command needed a destination `docker build -t scalability_debian -f Docker/Dockerfile.debian` ." (last "." added from provided code).
 
 Our attempts to run the four example overflows encountered many errors.  We've detailed here the steps taken to resolve these issues.
 
@@ -108,28 +109,30 @@ Reopen a new terminal, you can use the new conda command to install software pac
   - Requires Graphviz; this was installed following the instructions on: [link](https://www.katrinasiegfried.com/single-post/2018/10/24/Installing-GraphViz-on-Linux-Ubuntu-1804LTS); Package [link](https://packages.ubuntu.com/cosmic/graphviz) to graphviz.
   - This script generated a PDF showing the workflow.
 
-2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
+### Q2 - Answer.
+   Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
-CWL (second longest code; some documentation; reminded me of python)
+#### CWL (second longest code; some documentation; reminded me of python)
 Script – two steps: 
 -	“extract_clusters”: input is directory of clusters, three output files are proteins, nucleotides, names; this step sorts the input clusters one by one, based on the basenames (is this a more simplified process than the other two?)
 -	“per_cluster_workflow.cwl”: uses output from “extract_clusters” to create the results file and a scatter plot (?) of the results
 
-GWL (longest code)
+#### GWL (longest code)
 -	Requires modules from guix, includes deployment; requires a lot more lines of code
 -	Then defines three processes, similar to snakemake
 -	Code is built in to create separate processes for the different clusters, only requires one line to run (in theory)
 
-Snakemake (shortest code)
+#### Snakemake (shortest code)
 Defines 3 rules:
 -	Clustal: sorts inputs into two groups – “guidetree” and “align”; whatever doesn’t go into “guidetree” goes into “align” (?)
 -	Pal2nal: takes results of “align” and runs it through paml (?)
 -	Codem1: takes results of previous step, runs it through codem1 and outputs the results as a text file
 
-Nextflow (easiest one to get working, second shortest code)
+#### Nextflow (easiest one to get working, second shortest code)
 Defines 3 processes, also similar to Snakemake and GWL
 
-3. Use the Amazon EC2 calculation sheet, and calculate how much it would cost to store 100 GB in S3, and execute a calculation on 100 “large” nodes, each reading 20 GB of data. Do the same for another cloud provider.
+### Q3 - Answer.
+   Use the Amazon EC2 calculation sheet, and calculate how much it would cost to store 100 GB in S3, and execute a calculation on 100 “large” nodes, each reading 20 GB of data. Do the same for another cloud provider.
 
 Pricing will depend on runtime and access frequency.
 
