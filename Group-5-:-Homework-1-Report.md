@@ -43,11 +43,11 @@ I installed snakemake from conda.
 
 * run 
      `CWL/workflow.cwl --clusters data`
-### errors encountered
-1) "Docker is not available for this tool, try --no-container to disable Docker" 
-   solution: revise the .cwl file where DockerRequirement: DockerPull by adding the correct tag
-2) "cwl-runner command not found"
-   solution: set up a virtual environment (listed earlier)
+* errors encountered
+     1) "Docker is not available for this tool, try --no-container to disable Docker" 
+         solution: revise the .cwl file where DockerRequirement: DockerPull by adding the correct tag
+     2) "cwl-runner command not found"
+         solution: set up a virtual environment (listed earlier)
 
 ## Nextflow (the easiest one, took 2 hours and 40 minutes)
 * install Nextflow
