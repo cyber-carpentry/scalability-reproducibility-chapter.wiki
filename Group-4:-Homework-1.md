@@ -1,6 +1,8 @@
 # Homework 1
 -----------
 
+We started an instance on Jetstream based on Ubuntu 18.04 Devel and Docker v1.22.
+
 ## 1. Prepare working environment and run examples.
 
 Clone the Github repository and build the container.
