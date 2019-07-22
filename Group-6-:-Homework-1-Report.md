@@ -1,4 +1,4 @@
-**Sumegha:**
+**SUMEGHA GODARA:**
 
 
 I deployed the CWL, Snakemake and Nextflow images on the instance "CyberCarpentry_2019". I cloned the github repository provided in the book chapter and created Docker file for 3 of the workflows. 
@@ -10,6 +10,7 @@ I encountered the error "gcc directory not found". I tried updating python versi
 I installed snakemake from conda. 
 
 **C) NextFlow:**
+`nextflow run /nf/work.nf --ctl_file /data1/paml0-3.ctl`
 
 **D) GWL:**
 
