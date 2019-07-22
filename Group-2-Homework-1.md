@@ -45,8 +45,7 @@
    CWL/workflow.cwl --clusters data
    ```
 
-    _Troubleshooting_
-   We ran Snakemake first and then CWL. However Snakemake makes files in the data directory, which then disrupts CWLs ability to run the workflow correctly. Pulling from the GitHub repo again to get a fresh data folder solved this problem.
+    Troubleshooting: We ran Snakemake first and then CWL. However Snakemake makes files in the data directory, which then disrupts CWLs ability to run the workflow correctly. Pulling from the GitHub repo again to get a fresh data folder solved this problem.
    
    ****_NextFlow_****
 
@@ -59,8 +58,7 @@
    ./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability
    ```
    
-   _Troubleshooting_
-   We thought initially that nextflow was supposed to be run inside a docker container. We later realized that the command ```sh -with-docker ``` is what calls the docker image to use.
+   Troubleshooting: We thought initially that nextflow was supposed to be run inside a docker container. We later realized that the command ``` -with-docker ``` is what calls the docker image to use.
 
 2. Compare the different syntaxes used by the tools to define a workflow and explore how each tool describes the processes and the dependencies in a different way.
 
