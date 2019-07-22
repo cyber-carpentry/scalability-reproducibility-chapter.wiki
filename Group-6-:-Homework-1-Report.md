@@ -20,22 +20,44 @@ docker pull nvk747/docker-image-name.
 **Step4:** 
 The docker containers were generated along with script-data (/data folder) and other files were bind-volumed using the following command. 
 docker run -it -v {path to data folder}:/data -v {path to other required files}:/files nvk747/docker-image. 
+
 In and out the docker containers was executed using ctrl p + q and docker attach container-name.
 Execution of Snakemake workflow. 
-Dockerimage was build from Dockerfile with following modifications:
 
-## For Snakemake
+Dockerimage was build from Dockerfile with following modifications:
+## Execution of Snakemake pal2nal.pl pipeline 
 RUN conda install -y -c bioconda snakemake=3.11.2 | lower conda version was specified as snakemake=4.2.0 had given me problem during docker building. higher versions of snakemake were unable to generate docker-images. This is likely due to compatiblity of miniconda build with snakemake version. 
 ADD Snakefile Snakefile | the snakefile was added to the docker container. 
 The snakemake workflow was sucessfully executed using the command:
 **snakemake --cores 4 -s Snakefile**
 
-## Execution of CWL. 
-Dockerimage was build from Dockerfile with following modifications:
-## For Snakemake
-RUN conda install -y -c bioconda snakemake=3.11.2 | lower conda version was specified as snakemake=4.2.0 had given me problem during docker building. higher versions of snakemake were unable to generate docker-images. This is likely due to compatiblity of miniconda build with snakemake version. 
-ADD Snakefile Snakefile | the snakefile was added to the docker container. 
-The snakemake workflow was sucessfully executed.
+## Execution of CWL pal2nal.pl pipeline 
+Dockerimage was build from Dockerfile with following modifications: During the build the following error was generated : _**raise VersionConflict(dist, req).with_context(dependent_req)**_
+_**pkg_resources.ContextualVersionConflict: (avro 1.8.2 (/usr/local/lib/python2.7/site-packages), Requirement.parse('avro==1.8.1'), set(['schema-salad**_
+
+Tried various alternative solutions to correct the version of Avro in the docker built. finally used the following commands:
+
+### Install the CWL reference engine
+RUN apt-get -y update
+RUN apt-get -y install cwltool
+RUN apt-get -y install curl
+RUN curl -sL http://deb.nodesource.com/setup_10.x |bash -
+RUN apt-get -y install nodejs
+
+The CWL was executed using the following command:
+**cwl-runner workflow_simple.cwl workflow_simple-job.yaml**
+
+## Execution of Nextflow pal2nal.pl pipeline: Docker image was created using Dockerfile and pal2nal.pl
+
+FROM conda/miniconda3
+RUN conda config --add channels conda-forge
+RUN conda install -y perl=5.22.0
+RUN conda install -y -c bioconda paml=4.9 clustalo=1.2.4 wget=1.19.1
+ADD pal2nal.pl /usr/local/bin/pal2nal.pl
+RUN chmod +x /usr/local/bin/pal2nal.pl
+install nextflow reference engine
+RUN conda install -c bioconda nextflow=19.04.1
+
 
 **1) ** I deployed the CWL, Snakemake and Nextflow images on the instance "CyberCarpentry_2019". I cloned the github repository provided in the book chapter and created Docker file for 3 of the workflows. git clone https://github.com/EvolutionaryGenomics/scalability-reproducibility-chapter.git
 •	A) I encountered the error "gcc directory not found". I tried updating python version but did not work. Finally I pulled the CWL image from nvk747/cwl_docker2 and created the container. I then transferred the data and CWL files from my home directory to the container. I ran the workflow using the command
