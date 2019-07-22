@@ -1,13 +1,13 @@
-First Weekend Homework
+# First Weekend Homework
 
-Deliverables:
+## Deliverables:
 1. Using one of the packaging or container systems described (e.g., Conda, Guix, or Docker), prepare a working environment to run the examples. Now try to run the workflows using the tools presented and appreciate the different approaches to execute the same example.
 
 Our group used the Ubuntu 18.04 Devel and Docker image as our base image.  We deployed the image in one of the instances that we created in-session this week.  We then cloned the repository provided by the authors and built our working environment using the Debian Dockerfile.  The was a relatively smooth process, but we realized that the command needed a destination `docker build -t scalability_debian -f Docker/Dockerfile.debian` ." (last "." added from provided code).
 
 Our attempts to run the four example overflows encountered many errors.  We've detailed here the steps taken to resolve these issues.
 
-A. CWL
+### A. CWL
 1. Prepare CWL implementationpip install cwlref-runner
 
    `$ pip install cwltool`
@@ -18,7 +18,7 @@ A. CWL
 
    `- Got syntax error`
 
-B. GWL
+### B. GWL
 1. Install [GUIX](https://guix.gnu.org/manual/en/html_node/Binary-Installation.html) by downloading and running the [shell scritpt](https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh). You can download the shell script as:
 
    `$ wget https://git.savannah.gnu.org/cgit/guix.git/plain/etc/guix-install.sh`
@@ -36,17 +36,33 @@ There are also alternative installation methods, however, installing through the
    There is a high chance that you might get an warning message given below:
    > guile: warning: failed to install locale
 
-   > hint: Consider installing the `glibc-utf8-locales' or `glibc-locales' package and defining `GUIX_LOCPATH', along these lines:
+   > hint: Consider installing the `glibc-utf8-locales` or `glibc-locales` package and defining `GUIX_LOCPATH`, along these lines:
 
    > guix package -i glibc-utf8-locales
+
    > export GUIX_LOCPATH="$HOME/.guix-profile/lib/locale"
 
-
    > See the "Application Setup" section in the manual, for more info.
-   >guix: workflow: command not found
-   >Try `guix --help' for more information.
+   > guix: workflow: command not found
+   > Try `guix --help` for more information.
 
-C. Snakemake
+   This warning could seem harmless, since it does not say that is an error. However, it is crucial to fix this problem. Otherwise the other following steps will not work.
+
+   The solution is a bit tricky and could take a bit of time. To fix the problem follow the rules under [this thread](https://www.reddit.com/r/GUIX/comments/8vy0qr/guix_locpath_warning/e1tllmu/?context=8&depth=9).
+
+3. After that run the command below in order to change your directory, were your GWL workflow files exist.
+
+   `cd scalability-reproducibility-chapter/GWL`
+
+4. If you have fixed the warning in step 2, if you run the command below, you will have an error message that >No such command as workflow.
+
+   However, if you have fixed the problem you will have no errors.
+
+   `guix workflow -r example-workflow`
+
+   Unfortunately, at this point `guix workflow` command cannot find the workflow files and execute it, even though the workflow file exist!
+
+### C. Snakemake
 1. Install snakemake from the source 
 
    `$ git clone https://bitbucket.org/snakemake/snakemake.git`
@@ -85,7 +101,7 @@ Reopen a new terminal, you can use the new conda command to install software pac
 
 6. present the workflow graph still working on that.
 
-D. Nextflow
+### D. Nextflow
    `curl -s https://get.nextflow.io | bash`
   - Requires Java (not on the image, despite the information indicated in the "tags"; this was installed following the instructions on: [link](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-on-ubuntu-18-04)
 ./nextflow run Nextflow/workflow.nf -with-docker evolutionarygenomics/scalability -with-dag workﬂow.pdf
@@ -132,15 +148,15 @@ Google: 100 instances of C2-standard-8 (vCPUs:8, RAM:32GB) + 100 GB storage
 10% usage: 3,047.43
 5% usage: 1,523.71
 
-Conclusions:
+## Conclusions:
 
-1) What We Learned
-- Creating a reproducible study is complex, even when it is a stated goal.  There are a lot of different components to consider and work-through.
+### 1) What We Learned
+- Creating a reproducible study is complex, even when it is a stated goal. There are a lot of different components to consider and work-through.
 
-2) What was Surprising
+### 2) What was Surprising
 - Cloud services are expensive!  I think this is important to keep in mind when designing a study workflow, in particular how to use resources efficiently and effectively, especially when resources are limited.
 
-3) What We Would Do Differently
+### 3) What We Would Do Differently
 - One of the things that might help would be the use of containers for full reproducibility.
 - Additional commenting within the code would also be useful - particularly about dependencies and packages needed to execute scripts.
 
